@@ -12,9 +12,9 @@ Me gusta construir cosas que la gente use de verdad y decidir qué se hace a par
 <a href="https://sevillasinluz.es"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-sevilla-sin-luz-dark.svg"><img src="assets/project-sevilla-sin-luz-light.svg" width="49%" alt="Sevilla Sin Luz: registro público de los cortes de luz de Sevilla, con datos abiertos y avisos por Telegram. Angular, Spring Boot y PostgreSQL."></picture></a>
 <a href="https://urban-oasis.info"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-urban-oasis-dark.svg"><img src="assets/project-urban-oasis-light.svg" width="49%" alt="Urban Oasis: buscador de refugios climáticos en Sevilla. Angular y Spring Boot."></picture></a>
 <a href="https://github.com/Alexis86Sevilla/brujula"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-brujula-dark.svg"><img src="assets/project-brujula-light.svg" width="49%" alt="Brújula: plugin de Claude Code para equipos en Azure DevOps. TypeScript y Node 22."></picture></a>
-<a href="https://github.com/Alexis86Sevilla/api-sentinel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-api-sentinel-dark.svg"><img src="assets/project-api-sentinel-light.svg" width="49%" alt="API Sentinel: auditor de seguridad de APIs. Java 21, Spring Boot y Angular."></picture></a>
+<a href="https://padelinea.es"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-padelinea-dark.svg"><img src="assets/project-padelinea-light.svg" width="49%" alt="Padelinea: app para capitanes y jugadores de ligas de pádel por equipos, con convocatorias, alineaciones y resultados. Angular, Spring Boot y PostgreSQL."></picture></a>
 
-[sevillasinluz.es](https://sevillasinluz.es) mide cada 5 minutos la duración real de cada corte y publica los datos en abierto (CSV, CC BY 4.0). [urban-oasis.info](https://urban-oasis.info) está en producción.
+[sevillasinluz.es](https://sevillasinluz.es) mide cada 5 minutos la duración real de cada corte y publica los datos en abierto (CSV, CC BY 4.0). [urban-oasis.info](https://urban-oasis.info) y [padelinea.es](https://padelinea.es) están en producción.
 
 ## En el trabajo
 
@@ -31,5 +31,3 @@ Me gusta construir cosas que la gente use de verdad y decidir qué se hace a par
 | **Producto y datos** | Mixpanel, Google Analytics, GTM, Looker Studio |
 
 > *"Cualquiera puede escribir código que entienda una máquina. Un buen programador escribe código que entienden los humanos."* — Martin Fowler
-
-<sub>Las imágenes se generan con `python3 scripts/build_assets.py`.</sub>

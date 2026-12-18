@@ -57,10 +57,10 @@ PROJECTS = [
         "stack": ["TypeScript", "Node 22"],
     },
     {
-        "slug": "api-sentinel",
-        "name": "API Sentinel",
-        "lines": ["Auditor de seguridad de APIs: CORS,", "cabeceras OWASP y certificados SSL", "en tiempo real."],
-        "stack": ["Java 21", "Spring Boot", "Angular"],
+        "slug": "padelinea",
+        "name": "Padelinea",
+        "lines": ["App para capitanes y jugadores de ligas", "de pádel por equipos: convocatorias,", "alineaciones y resultados."],
+        "stack": ["Angular", "Spring Boot", "PostgreSQL"],
     },
 ]
 
