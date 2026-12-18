@@ -6,11 +6,13 @@ Writes to assets/. Fonts are embedded as base64 so the SVGs render the same
 inside GitHub's <img> sandbox, which blocks external resources.
 """
 import base64
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "scripts" / "fonts"
 OUT = ROOT / "assets"
+FONT_WEIGHTS = (400, 600, 800)  # one file per weight in scripts/fonts
 
 THEMES = {
     "light": {
@@ -63,7 +65,7 @@ PROJECTS = [
 ]
 
 
-def font_face(weights=(400, 600, 800)):
+def font_face(weights=FONT_WEIGHTS):
     rules = []
     for w in weights:
         data = base64.b64encode((FONTS / f"bricolage-{w}.woff2").read_bytes()).decode()
@@ -127,20 +129,21 @@ def card(p, t):
     size = 64
     corner = tile(w - size, 0, size, t)
     desc = "".join(
-        f'<text x="40" y="{132 + i * 34}" font-size="23" fill="{t["muted"]}">{line}</text>'
+        f'<text x="40" y="{132 + i * 34}" font-size="23" fill="{t["muted"]}">{escape(line)}</text>'
         for i, line in enumerate(p["lines"])
     )
     chips, x = [], 40
     for s in p["stack"]:
+        # Approximate chip width: 22px padding + ~10.5px per glyph at 18px/600.
         cw = 22 + len(s) * 10.5
         chips.append(
             f'<rect x="{x}" y="{h - 64}" width="{cw}" height="34" rx="17" fill="{t["chip"]}"/>'
-            f'<text x="{x + cw / 2}" y="{h - 41}" font-size="18" font-weight="600" text-anchor="middle" fill="{t["ink"]}">{s}</text>'
+            f'<text x="{x + cw / 2}" y="{h - 41}" font-size="18" font-weight="600" text-anchor="middle" fill="{t["ink"]}">{escape(s)}</text>'
         )
         x += cw + 10
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title">
-  <title id="title">{p['name']}: {' '.join(p['lines'])}</title>
-  <style>{font_face((400, 600, 800))}
+  <title id="title">{escape(p['name'])}: {escape(' '.join(p['lines']))}</title>
+  <style>{font_face()}
     text{{font-family:'Bricolage',Segoe UI,Helvetica,Arial,sans-serif;}}
   </style>
   <clipPath id="c"><rect width="{w}" height="{h}" rx="18"/></clipPath>
@@ -149,7 +152,7 @@ def card(p, t):
     {corner}
   </g>
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="18" fill="none" stroke="{t['line']}"/>
-  <text x="40" y="82" font-size="42" font-weight="800" letter-spacing="-1" fill="{t['ink']}">{p['name']}</text>
+  <text x="40" y="82" font-size="42" font-weight="800" letter-spacing="-1" fill="{t['ink']}">{escape(p['name'])}</text>
   {desc}
   {''.join(chips)}
 </svg>
@@ -158,11 +161,14 @@ def card(p, t):
 
 def main():
     OUT.mkdir(exist_ok=True)
+    written = 0
     for name, t in THEMES.items():
         (OUT / f"hero-{name}.svg").write_text(hero(t), encoding="utf-8")
+        written += 1
         for p in PROJECTS:
             (OUT / f"project-{p['slug']}-{name}.svg").write_text(card(p, t), encoding="utf-8")
-    print("wrote", len(list(OUT.glob("*.svg"))), "files to", OUT)
+            written += 1
+    print("wrote", written, "files to", OUT)
 
 
 if __name__ == "__main__":
